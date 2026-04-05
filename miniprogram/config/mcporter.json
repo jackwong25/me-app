@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "cloudbase-me": {
+      "command": "npx",
+      "args": ["@cloudbase/cloudbase-mcp@latest"],
+      "description": "CloudBase MCP for ME App",
+      "lifecycle": "keep-alive",
+      "env": {
+        "CLOUDBASE_ENV_ID": "cloud1-2g1n4jvac1a6f76f"
+      }
+    }
+  }
+}

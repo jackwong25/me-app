@@ -1,0 +1,175 @@
+/* 首页 - 三段式极简布局 */
+/* 天-人-地：一语 - 留白 - 一问 */
+
+.index-container {
+  min-height: 100vh;
+  background-color: #fafaf8;
+  display: flex;
+  flex-direction: column;
+  padding: 0 48px;
+  box-sizing: border-box;
+}
+
+/* 顶部：每日一语（天） */
+.section-quote {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding-top: 64px;
+}
+
+.quote-content {
+  max-width: 100%;
+}
+
+.quote-author {
+  margin-top: 24px;
+}
+
+/* 中部：呼吸留白（人） */
+.section-breath {
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.breath-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #8c8c7a;
+  opacity: 0.4;
+}
+
+.breath-indicator.breathing {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { 
+    transform: scale(1); 
+    opacity: 0.4; 
+  }
+  50% { 
+    transform: scale(1.5); 
+    opacity: 0.8; 
+  }
+}
+
+/* 底部：每日一问（地） */
+.section-question {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding-bottom: 64px;
+}
+
+.question-content {
+  max-width: 100%;
+  margin-bottom: 32px;
+}
+
+/* 按钮组 - 极简圆角矩形 */
+.question-actions {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 通用按钮样式 */
+.btn-text-icon {
+  width: 64px;
+  height: 44px;
+  border-radius: 22px;
+  border: 1px solid rgba(26, 26, 26, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 300ms ease;
+  background: transparent;
+}
+
+.btn-text-icon:active {
+  border-color: rgba(26, 26, 26, 0.4);
+  background: rgba(26, 26, 26, 0.02);
+}
+
+/* 主按钮 - 实心 */
+.btn-text-icon.primary {
+  background: #1a1a1a;
+  border-color: #1a1a1a;
+}
+
+.btn-text-icon.primary:active {
+  opacity: 0.85;
+}
+
+/* 树图标 - 分支线条 */
+.icon-tree-branch {
+  width: 18px;
+  height: 20px;
+  position: relative;
+}
+
+.icon-tree-branch::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1.5px;
+  height: 10px;
+  background: rgba(26, 26, 26, 0.5);
+}
+
+.icon-tree-branch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 10px;
+  border-left: 1.5px solid rgba(26, 26, 26, 0.5);
+  border-right: 1.5px solid rgba(26, 26, 26, 0.5);
+  border-top: 1.5px solid rgba(26, 26, 26, 0.5);
+  border-radius: 8px 8px 0 0;
+}
+
+/* 保存图标 - 三横线（与写思考页面一致） */
+.icon-save-lines {
+  width: 24px;
+  height: 2px;
+  background: #fafaf8;
+  position: relative;
+}
+
+.icon-save-lines::before,
+.icon-save-lines::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 2px;
+  background: #fafaf8;
+  transition: all 300ms ease;
+}
+
+.icon-save-lines::before {
+  top: -6px;
+  width: 16px;
+}
+
+.icon-save-lines::after {
+  bottom: -6px;
+  width: 16px;
+}

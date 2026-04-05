@@ -1,0 +1,16 @@
+{
+  "pages": [
+    "pages/splash/splash",
+    "pages/index/index",
+    "pages/write/write",
+    "pages/history/history"
+  ],
+  "window": {
+    "navigationBarTitleText": "ME",
+    "navigationStyle": "custom",
+    "backgroundColor": "#fafaf8",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

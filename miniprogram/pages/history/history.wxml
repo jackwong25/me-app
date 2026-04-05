@@ -1,0 +1,32 @@
+<!-- 历史记录页 - 思想树 -->
+<view class="history-container safe-top safe-bottom">
+  <!-- 顶部标题 + 返回 -->
+  <view class="header">
+    <view class="header-top">
+      <view class="btn-back" bindtap="goBack">
+        <view class="back-line"></view>
+      </view>
+    </view>
+    <text class="title">思想树</text>
+    <text class="subtitle">{{totalCount}} 片叶子</text>
+  </view>
+  
+  <!-- 思考列表 -->
+  <scroll-view class="thought-list" scroll-y="true" bindscrolltolower="loadMore">
+    <block wx:for="{{thoughts}}" wx:key="_id">
+      <view class="thought-card" bindtap="viewDetail" data-id="{{item._id}}">
+        <view class="card-date">{{item.date}}</view>
+        <view class="card-question" wx:if="{{item.question}}">{{item.question}}</view>
+        <view class="card-content">{{item.content}}</view>
+      </view>
+    </block>
+    
+    <!-- 加载更多 -->
+    <view class="loading-more" wx:if="{{loading}}">加载中...</view>
+    <view class="no-more" wx:if="{{!hasMore && thoughts.length > 0}}">没有更多了</view>
+    <view class="empty" wx:if="{{!loading && thoughts.length === 0}}">
+      <text>还没有记录</text>
+      <text class="empty-hint">写下你的第一个思考</text>
+    </view>
+  </scroll-view>
+</view>

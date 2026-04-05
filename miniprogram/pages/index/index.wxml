@@ -1,0 +1,34 @@
+<!-- 首页 - 每日哲思 -->
+<!-- 设计原则：天-人-地三段式，大量留白 -->
+
+<view class="index-container safe-top safe-bottom">
+  <!-- 顶部：每日一语（天） -->
+  <view class="section-quote">
+    <view class="quote-content">
+      <text class="text-quote">{{dailyQuote}}</text>
+    </view>
+    <view class="quote-author">
+      <text class="text-caption">{{dailyAuthor}}</text>
+    </view>
+  </view>
+
+  <!-- 中部：呼吸留白（人） -->
+  <view class="section-breath">
+    <view class="breath-indicator {{isBreathing ? 'breathing' : ''}}"></view>
+  </view>
+
+  <!-- 底部：每日一问（地） -->
+  <view class="section-question">
+    <view class="question-content">
+      <text class="text-question">{{dailyQuestion}}</text>
+    </view>
+    <view class="question-actions">
+      <view class="btn-text-icon" bindtap="goHistory" title="思想树">
+        <view class="icon-tree-branch"></view>
+      </view>
+      <view class="btn-text-icon primary" bindtap="goWrite" title="写下思考">
+        <view class="icon-save-lines"></view>
+      </view>
+    </view>
+  </view>
+</view>

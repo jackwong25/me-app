@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ME — 哲学自省</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink-black: #1a1a1a;
+      --paper-white: #fafaf8;
+      --warm-gray: #8c8c7a;
+      --bamboo: #5a7a5a;
+      --autumn: #c4a35a;
+      --cinnabar: #b85c5c;
+      --mist: #e8e8e4;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    ::selection {
+      background: var(--autumn);
+      color: var(--paper-white);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans SC', sans-serif;
+      background-color: var(--paper-white);
+      color: var(--ink-black);
+      line-height: 1.8;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--paper-white);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--mist);
+      border-radius: 3px;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--paper-white) 0%, #f5f5f0 100%);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      background-image: radial-gradient(ellipse at 30% 20%, var(--ink-black) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 80%, var(--warm-gray) 0%, transparent 40%);
+    }
+
+    .hero-content {
+      text-align: center;
+      z-index: 1;
+      padding: 0 24px;
+    }
+
+    .breath-indicator {
+      width: 120px;
+      height: 120px;
+      border: 1.5px solid var(--ink-black);
+      border-radius: 50%;
+      margin: 0 auto 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: breathe 4s ease-in-out infinite;
+      opacity: 0.6;
+    }
+
+    .breath-inner {
+      width: 60px;
+      height: 60px;
+      background: var(--ink-black);
+      border-radius: 50%;
+      animation: breathe-inner 4s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.15); opacity: 0.3; }
+    }
+
+    @keyframes breathe-inner {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(0.7); }
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(4rem, 15vw, 10rem);
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      color: var(--ink-black);
+      margin-bottom: 16px;
+      opacity: 0;
+      animation: fadeUp 800ms ease-out 300ms forwards;
+    }
+
+    .hero-subtitle {
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      font-weight: 400;
+      color: var(--warm-gray);
+      letter-spacing: 0.3em;
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 800ms ease-out 500ms forwards;
+    }
+
+    .hero-tagline {
+      font-size: 1rem;
+      color: var(--warm-gray);
+      max-width: 400px;
+      margin: 0 auto;
+      opacity: 0;
+      animation: fadeUp 800ms ease-out 700ms forwards;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 48px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--warm-gray);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      opacity: 0;
+      animation: fadeUp 800ms ease-out 1000ms forwards;
+    }
+
+    .scroll-hint::after {
+      content: '';
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--warm-gray), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50% { transform: scaleY(0.5); opacity: 0.3; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      padding: 120px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      color: var(--warm-gray);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 600;
+      margin-bottom: 24px;
+      line-height: 1.3;
+    }
+
+    .section-desc {
+      color: var(--warm-gray);
+      max-width: 560px;
+      font-size: 1.05rem;
+    }
+
+    /* ===== PHILOSOPHY ===== */
+    .philosophy {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .philosophy-visual {
+      position: relative;
+      height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ink-circle {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%, var(--ink-black) 0%, #2a2a2a 40%, var(--warm-gray) 100%);
+      opacity: 0.08;
+      position: absolute;
+    }
+
+    .ink-circle-2 {
+      width: 200px;
+      height: 200px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle at 50% 50%, var(--ink-black) 0%, transparent 70%);
+      opacity: 0.15;
+      position: absolute;
+    }
+
+    .philosophy-quote {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.6rem;
+      line-height: 2;
+      font-weight: 400;
+      position: relative;
+      z-index: 1;
+      padding: 40px;
+      border-left: 1px solid var(--mist);
+    }
+
+    .philosophy-quote cite {
+      display: block;
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 0.85rem;
+      color: var(--warm-gray);
+      margin-top: 24px;
+      font-style: normal;
+    }
+
+    /* ===== FEATURES ===== */
+    .features-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .features-header .section-desc {
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+    }
+
+    .feature-card {
+      padding: 48px 32px;
+      border: 1px solid var(--mist);
+      border-radius: 2px;
+      transition: all 300ms ease;
+      background: var(--paper-white);
+    }
+
+    .feature-card:hover {
+      border-color: var(--autumn);
+      box-shadow: 0 8px 40px rgba(26, 26, 26, 0.06);
+      transform: translateY(-4px);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feature-icon svg {
+      width: 32px;
+      height: 32px;
+      stroke: var(--ink-black);
+      stroke-width: 1.5;
+      fill: none;
+    }
+
+    .feature-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .feature-desc {
+      color: var(--warm-gray);
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    /* ===== MOCKUP ===== */
+    .mockup-section {
+      background: var(--ink-black);
+      color: var(--paper-white);
+      padding: 120px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mockup-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 100%, rgba(92, 122, 92, 0.15) 0%, transparent 60%);
+    }
+
+    .mockup-section .section-label {
+      color: var(--warm-gray);
+    }
+
+    .mockup-section .section-title {
+      color: var(--paper-white);
+    }
+
+    .mockup-section .section-desc {
+      color: var(--warm-gray);
+      margin: 0 auto;
+    }
+
+    .phone-frame {
+      width: 280px;
+      height: 560px;
+      margin: 64px auto 0;
+      background: #0a0a0a;
+      border-radius: 36px;
+      padding: 12px;
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255,255,255,0.1);
+      position: relative;
+    }
+
+    .phone-frame::before {
+      content: '';
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 20px;
+      background: #0a0a0a;
+      border-radius: 10px;
+      z-index: 10;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      background: var(--paper-white);
+      border-radius: 28px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen-nav {
+      height: 44px;
+      background: transparent;
+    }
+
+    .screen-content {
+      flex: 1;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen-date {
+      font-size: 0.65rem;
+      color: var(--warm-gray);
+      letter-spacing: 0.15em;
+      margin-bottom: 8px;
+    }
+
+    .screen-quote {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: var(--ink-black);
+      margin-bottom: 16px;
+    }
+
+    .screen-question {
+      font-size: 0.8rem;
+      color: var(--warm-gray);
+      border-left: 2px solid var(--autumn);
+      padding-left: 12px;
+      margin-bottom: 24px;
+    }
+
+    .screen-card {
+      flex: 1;
+      background: linear-gradient(135deg, #f8f8f5 0%, #f0f0eb 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--mist);
+    }
+
+    .screen-card-text {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .screen-card-label {
+      font-size: 0.6rem;
+      color: var(--warm-gray);
+      letter-spacing: 0.2em;
+      margin-bottom: 8px;
+    }
+
+    .screen-card-content {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.85rem;
+      color: var(--ink-black);
+    }
+
+    /* ===== JOURNEY ===== */
+    .journey {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .journey-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .journey-step {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .step-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--mist);
+      font-weight: 400;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .step-content h4 {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .step-content p {
+      color: var(--warm-gray);
+      font-size: 0.95rem;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding: 80px 24px;
+      border-top: 1px solid var(--mist);
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      letter-spacing: 0.2em;
+      margin-bottom: 16px;
+    }
+
+    .footer-desc {
+      color: var(--warm-gray);
+      font-size: 0.85rem;
+      margin-bottom: 32px;
+    }
+
+    .footer-note {
+      font-size: 0.7rem;
+      color: var(--mist);
+      letter-spacing: 0.1em;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .philosophy,
+      .journey {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .philosophy-visual {
+        height: 300px;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .feature-card {
+        padding: 32px 24px;
+      }
+    }
+
+    /* ===== SCROLL ANIMATIONS ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 600ms ease-out, transform 600ms ease-out;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="breath-indicator">
+        <div class="breath-inner"></div>
+      </div>
+      <h1 class="hero-title">ME</h1>
+      <p class="hero-subtitle">哲学自省</p>
+      <p class="hero-tagline">每日一思，与智者对话，<br>在文字中遇见更深的自己。</p>
+    </div>
+    <div class="scroll-hint">向下探索</div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <section>
+    <div class="philosophy">
+      <div class="reveal">
+        <p class="section-label">核心理念</p>
+        <h2 class="section-title">在快时代，<br>慢下来思考</h2>
+        <p class="section-desc">ME 相信，真正的成长源于内心深处的自我对话。每天，用一句哲学名言、一个发人深省的问题，开启一场与自我的对话。</p>
+      </div>
+      <div class="philosophy-visual reveal">
+        <div class="ink-circle"></div>
+        <div class="ink-circle-2"></div>
+        <blockquote class="philosophy-quote">
+          "未经审视的人生，不值得过。"
+          <cite>— 苏格拉底</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section>
+    <div class="features-header reveal">
+      <p class="section-label">产品功能</p>
+      <h2 class="section-title">让思考更有深度</h2>
+      <p class="section-desc">将日常思绪转化为哲学智慧，在AI的启发下，发现思维的新维度。</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3 class="feature-title">每日名言</h3>
+        <p class="feature-desc">精选东西方哲学智慧，每日更新，在名家的文字中汲取力量，找到生命的答案。</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h3 class="feature-title">思想转化</h3>
+        <p class="feature-desc">长按首页，写下你的思绪。AI将带你深入探索，将碎片化的想法升华为有深度的哲学表达。</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3 class="feature-title">哲学导师</h3>
+        <p class="feature-desc">与苏格拉底、柏拉图、王阳明等古今中外的哲学导师对话，在问答中打开思维的新视角。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOCKUP -->
+  <section class="mockup-section">
+    <div class="reveal">
+      <p class="section-label">界面预览</p>
+      <h2 class="section-title">简洁，而不简单</h2>
+      <p class="section-desc">每一次交互都经过深思熟虑，每一个动画都传递着宁静与专注。</p>
+    </div>
+    <div class="phone-frame reveal">
+      <div class="phone-screen">
+        <div class="screen-nav"></div>
+        <div class="screen-content">
+          <p class="screen-date">2026年4月5日</p>
+          <p class="screen-quote">"人生的价值，并不是用时间，而是用深度去衡量的。</p>
+          <p class="screen-question">今天，什么事情让你感受到了生命的重量？</p>
+          <div class="screen-card">
+            <div class="screen-card-text">
+              <p class="screen-card-label">今日卡片</p>
+              <p class="screen-card-content">知止而后有定</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section>
+    <div class="journey">
+      <div class="reveal">
+        <p class="section-label">使用路径</p>
+        <h2 class="section-title">一场四步的<br>自省之旅</h2>
+        <p class="section-desc">简单四步，开启每天的哲学探索。</p>
+      </div>
+      <div class="journey-steps reveal">
+        <div class="journey-step">
+          <span class="step-number">01</span>
+          <div class="step-content">
+            <h4>打开ME</h4>
+            <p>每日醒来，迎接新的名言与问题</p>
+          </div>
+        </div>
+        <div class="journey-step">
+          <span class="step-number">02</span>
+          <div class="step-content">
+            <h4>记录思绪</h4>
+            <p>长按首页，开始书写你的想法</p>
+          </div>
+        </div>
+        <div class="journey-step">
+          <span class="step-number">03</span>
+          <div class="step-content">
+            <h4>AI转化</h4>
+            <p>一键将思绪转化为哲学表达</p>
+          </div>
+        </div>
+        <div class="journey-step">
+          <span class="step-number">04</span>
+          <div class="step-content">
+            <h4>保存与回顾</h4>
+            <p>收藏感悟，随时翻阅生命轨迹</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">ME</div>
+    <p class="footer-desc">在文字中，遇见更深的自己</p>
+    <p class="footer-note">微信小程序 · 云开发 · MiniMax AI</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, i * 100);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

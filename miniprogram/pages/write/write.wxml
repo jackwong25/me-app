@@ -1,0 +1,39 @@
+<!-- 写思考页面 -->
+<!-- 设计原则：专注输入，无干扰，极简交互 -->
+
+<view class="write-container safe-top safe-bottom">
+  <!-- 顶部：返回 + 今日问题 -->
+  <view class="write-header">
+    <view class="header-top">
+      <view class="btn-back" bindtap="goBack">
+        <view class="back-line"></view>
+      </view>
+    </view>
+    <text class="text-caption">今日叩问</text>
+    <text class="text-question">{{dailyQuestion}}</text>
+  </view>
+
+  <!-- 中部：输入区 -->
+  <view class="write-body">
+    <textarea 
+      class="write-input"
+      placeholder="写下你的思考..."
+      placeholder-class="placeholder"
+      maxlength="500"
+      bindinput="onInput"
+      value="{{content}}"
+      auto-focus
+    />
+  </view>
+
+  <!-- 底部：极简操作 -->
+  <view class="write-footer">
+    <text class="char-count {{content.length > 450 ? 'warning' : ''}}">{{content.length}}/500</text>
+    <view class="btn-icon-tree" bindtap="goHistory" title="思想树">
+      <view class="icon-tree-small"></view>
+    </view>
+    <view class="btn-save {{content && !saving ? 'active' : ''}}" bindtap="saveThought">
+      <view class="save-line"></view>
+    </view>
+  </view>
+</view>

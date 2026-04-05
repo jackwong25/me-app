@@ -1,0 +1,9 @@
+{
+  "name": "generateDailyContent",
+  "version": "1.0.0",
+  "description": "AI 生成每日哲思内容",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^3.18.1",
+    "wx-server-sdk": "^3.0.4"
+  }
+}

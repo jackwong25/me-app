@@ -1,0 +1,17 @@
+<!-- 启动页 - CSS墨滴动画 -->
+<view class="splash-container {{fadeOut ? 'fade-out' : ''}}">
+  <!-- 墨滴动画层 -->
+  <view class="ink-container {{inkStarted ? 'ink-animate' : ''}}">
+    <view class="ink-drop"></view>
+    <view class="ink-ripple ink-ripple-1"></view>
+    <view class="ink-ripple ink-ripple-2"></view>
+    <view class="ink-ripple ink-ripple-3"></view>
+  </view>
+  
+  <!-- 文字层 - 墨滴动画后显示 -->
+  <view class="text-layer {{showText ? 'text-fade-in' : ''}}">
+    <view class="main-text">ME</view>
+    <view class="divider"></view>
+    <view class="sub-text">我即宇宙</view>
+  </view>
+</view>
